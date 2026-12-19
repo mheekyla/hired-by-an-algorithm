@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hired by an Algorithm</title>
+<meta name="description" content="An interactive feature on gender bias in automated hiring. MMS 111 Gender and Multimedia prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="top"><span>MMS 111 Gender and Multimedia, prototype</span><button id="snd" type="button" aria-pressed="true">Sound on</button></div>
+  <h1>Hired by an Algorithm</h1>
+  <p class="dek">Two applicants have the same degree, the same skills and almost the same résumé. A screening tool reads them first. Choose one and see what happens.</p>
+  <p class="by">By Mhee Kyla Gaurana</p>
+  <p class="strip" aria-label="Example résumé line">Captain, <mark>Women in</mark> Tech Society</p>
+  <p class="cap">One phrase is the only difference between the two résumés.</p>
+  <a class="go" href="#meet">Start the story</a>
+</header>
+
+<main>
+<section class="sec" id="meet"><div class="wrap grid">
+  <h2>Meet the applicants</h2>
+  <div class="body">
+    <p>Maria Santos and Marco Reyes are fictional. They match on degree, grades, projects and years of experience. Their résumés differ by one line. Pick the applicant you want to follow.</p>
+    <div class="pair" role="radiogroup" aria-label="Choose an applicant">
+      <label class="cv"><input type="radio" name="ap" value="maria"><span class="in">
+        <b>Maria Santos</b><small>BS Information Technology, 2 years in web development</small>
+        <ul><li>Built a booking app for a campus organization</li><li>Top 5 percent in the database course</li><li class="diff"><mark>Captain, Women in Tech Society</mark></li></ul></span></label>
+      <label class="cv"><input type="radio" name="ap" value="marco"><span class="in">
+        <b>Marco Reyes</b><small>BS Information Technology, 2 years in web development</small>
+        <ul><li>Built a booking app for a campus organization</li><li>Top 5 percent in the database course</li><li class="diff">Captain, Tech Society</li></ul></span></label>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="screen"><div class="wrap grid">
+  <h2>Send them through the screen</h2>
+  <div class="body">
+    <p>The tool learned from the résumés of ten people the company hired before. Here they are.</p>
+    <p class="dots" aria-label="Ten past hires: eight men and two women"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i></p>
+    <p class="cap">Eight men, two women. Nobody told the tool to look at gender.</p>
+    <div class="ctl"><button id="run" type="button" disabled>Run the screening</button><span id="hint">Choose an applicant first.</span></div>
+    <div id="out" aria-live="polite"></div>
+    <p id="why" class="why" hidden></p>
+    <button id="cmp" type="button" class="alt" hidden>Now send the other applicant</button>
+    <figure class="nar">
+      <button type="button" class="listen" data-t="#n1" data-src="audio/narration-1.mp3">Listen to the narration</button>
+      <blockquote id="n1">Maria and Marco have the same degree and the same skills. The system has read the résumés of people the company hired before. Most of them were men. So it learns a pattern: people like these get hired. Nobody told it to look at gender. It copies the past, and because it is a machine, everyone assumes it is fair.</blockquote>
+    </figure>
+  </div>
+</div></section>
+
+<section class="sec" id="loop"><div class="wrap grid">
+  <h2>What happens round after round</h2>
+  <div class="body">
+    <p>A tool that learns from its own results can widen the gap it started with. Press the button to run another hiring round. The numbers are invented to show the pattern.</p>
+    <div class="panel">
+      <p class="rnd" id="rnd" aria-live="polite"></p>
+      <div class="big"><span id="pct">30%</span><small>of the people hired are women</small></div>
+      <div class="track tall"><i id="bar" style="--w:30%"></i></div>
+      <button id="loopbtn" type="button">Run another hiring round</button>
+    </div>
+    <figure class="nar">
+      <button type="button" class="listen" data-t="#n2" data-src="audio/narration-2.mp3">Listen to the narration</button>
+      <blockquote id="n2">Each round, the tool learns from who it hired last time. If fewer women were hired, there are fewer women in the data. The tool scores women lower, and fewer are hired again. Nothing in the loop stops to ask if it is fair. The unfairness just looks like math.</blockquote>
+    </figure>
+  </div>
+</div></section>
+
+<section class="sec" id="who"><div class="wrap grid">
+  <h2>Who builds these tools</h2>
+  <div class="body">
+    <p>The tool copies the past because of the people and the data behind it. Wajcman and Young (2023) review who works in AI today.</p>
+    <dl class="stats">
+      <div><dt>26%</dt><dd>of workers in data and AI roles worldwide are women. <small>World Economic Forum (2020), cited in Wajcman &amp; Young (2023)</small></dd></div>
+      <div><dt>7.9%</dt><dd>of Stack Overflow users are women, against 17 to 18 percent on other data science platforms. <small>Young et al. (2021), cited in Wajcman &amp; Young (2023)</small></dd></div>
+      <div><dt>12%</dt><dd>of authors at three leading machine learning conferences in 2017 were women. <small>Mantha &amp; Hudson (2018), cited in Wajcman &amp; Young (2023)</small></dd></div>
+      <div><dt>2×</dt><dd>the rate at which women leave technology jobs, compared with men. <small>Ashcraft et al. (2016), cited in Wajcman &amp; Young (2023)</small></dd></div>
+    </dl>
+    <p class="pull">AI tools do not remove bias. They launder it, and make political choices look natural.<small>Eubanks (2018, p. 224), quoted in Wajcman &amp; Young (2023)</small></p>
+  </div>
+</div></section>
+
+<section class="sec" id="room"><div class="wrap grid">
+  <h2>Who is in the room</h2>
+  <div class="body">
+    <p>Wajcman and Young argue that this bias is not a glitch. It comes from a tech culture that has kept women out of leadership and design. They also warn that technical audits and fairness scores cannot fix it alone.</p>
+    <p>You may never see the tool that reads your résumé. You can still ask questions about it:</p>
+    <ul class="qs">
+      <li>Does a person review applications the tool rejects?</li>
+      <li>Who built and tested the tool, and who was on that team?</li>
+      <li>What past data was it trained on?</li>
+    </ul>
+    <label class="note" for="q">Write one question you would ask an employer. Nothing you type is saved or sent.</label>
+    <textarea id="q" rows="3" placeholder="Type your question here"></textarea>
+  </div>
+</div></section>
+</main>
+
+<footer class="wrap foot">
+  <p>Maria, Marco, their scores and the hiring-round numbers are fictional. They illustrate how a feedback loop works and are not data from a real company or tool.</p>
+  <p class="ref">Wajcman, J., &amp; Young, E. (2023). Feminism confronts AI: The gender relations of digitalisation. In J. Browne, S. Cave, E. Drage, &amp; K. McInerney (Eds.), <i>Feminist AI: Critical perspectives on algorithms, data, and intelligent machines</i> (pp. 47–60). Oxford University Press. https://doi.org/10.1093/oso/9780192889898.003.0004</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
